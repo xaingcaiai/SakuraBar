@@ -13,4 +13,4 @@ $exe=Join-Path $Out "SakuraBar.exe"
 Copy-Item "$target/release/SakuraBar.exe" -Destination $exe -Force
 & "$PSScriptRoot/icon.ps1" $exe
 & "$PSScriptRoot/installer.ps1" $exe "$Out/SakuraBar-$version-x64.msi"
-Compress-Archive -Path $exe,README.md,CHANGELOG.md -DestinationPath "$Out/SakuraBar-$version-portable.zip" -Force
+Compress-Archive -Path $exe,README.md,CHANGELOG.md,LICENSE,ASSETS_LICENSE.md,THIRD_PARTY_NOTICES.md -DestinationPath "$Out/SakuraBar-$version-portable.zip" -Force

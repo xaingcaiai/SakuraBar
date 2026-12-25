@@ -38,7 +38,7 @@ fn main() {
         );
         let dest = format!(r"{}\Panel.exe", out);
         if Path::new("settings/Panel.cs").exists() {
-            assert!(std::process::Command::new(format!(r"{}\csc.exe",fx)).args(["/nologo","/target:winexe","/optimize+","/codepage:65001",&format!(r"/lib:{}\WPF",fx),"/r:WindowsBase.dll,PresentationCore.dll,PresentationFramework.dll,System.Xaml.dll,System.Web.Extensions.dll,System.Windows.Forms.dll",&format!("/out:{}",dest),r"settings\Panel.cs"]).status().unwrap().success());
+            assert!(std::process::Command::new(format!(r"{}\csc.exe",fx)).args(["/nologo","/target:winexe","/optimize+","/codepage:65001",&format!(r"/lib:{}\WPF",fx),"/r:WindowsBase.dll,PresentationCore.dll,PresentationFramework.dll,System.Xaml.dll,System.Web.Extensions.dll,System.Net.Http.dll,System.Windows.Forms.dll",&format!("/out:{}",dest),r"settings\Panel.cs"]).status().unwrap().success());
         } else {
             fs::write(dest, []).unwrap();
         }

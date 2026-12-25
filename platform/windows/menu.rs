@@ -188,7 +188,7 @@ pub unsafe fn popup(
     id
 }
 pub fn panel(dir: &std::path::Path, h: HWND, page: usize, auto: bool) {
-    let cache = dir.join("ui-1.1");
+    let cache = dir.join("ui-1.1.1");
     let target = cache.join("SakuraBar.Panel.exe");
     for (key, bytes) in sakurabar::DATA {
         if key.ends_with("active.png")

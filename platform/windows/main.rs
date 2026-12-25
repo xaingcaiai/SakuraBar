@@ -366,12 +366,8 @@ unsafe fn run() {
                     }
                 }
                 56 => {
-                    MessageBoxW(
-                        null_mut(),
-                        w!("当前版本 1.1.0。尚未配置发布地址，未发起网络请求。"),
-                        w!("检查更新"),
-                        MB_ICONINFORMATION,
-                    );
+                    let _ = cfg.save(&home);
+                    menu::panel(&home, h, 8, menu::startup());
                     continue;
                 }
                 60 => cfg.scale = val as u16,

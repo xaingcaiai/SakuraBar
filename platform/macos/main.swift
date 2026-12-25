@@ -187,7 +187,12 @@ final class Companion: NSObject, NSApplicationDelegate {
         case "login":
             do { if SMAppService.mainApp.status == .enabled { try SMAppService.mainApp.unregister() } else { try SMAppService.mainApp.register() } } catch { NSAlert(error:error).runModal() }
         case "reset": var p = cfg["positions"] as? [String:Double] ?? [:];p.removeValue(forKey:key);cfg["positions"]=p
-        case "about": let dialog = NSAlert();dialog.messageText="SakuraBar 1.1.0";dialog.informativeText="尚未配置发布地址。";dialog.runModal()
+        case "about": let dialog = NSAlert();dialog.messageText="SakuraBar 1.1.1";dialog.informativeText="github.com/xaingcaiai/SakuraBar\nQQ 交流群  1012024540"
+            for name in ["关闭","GitHub","复制群号","发行记录"] { dialog.addButton(withTitle:name) }
+            let choice = dialog.runModal().rawValue - NSApplication.ModalResponse.alertFirstButtonReturn.rawValue
+            if choice == 2 { NSPasteboard.general.clearContents(); NSPasteboard.general.setString("1012024540", forType:.string) }
+            if choice == 1 || choice == 3 { NSWorkspace.shared.open(URL(string:"https://github.com/xaingcaiai/SakuraBar" + (choice == 3 ? "/releases":""))!) }
+            return
         default: cfg[k]=a[1]; if k == "manual" { cfg["mode"]=3 }
         }
         save();frames?.invalidate();frames=nil;refresh()
