@@ -1,3 +1,6 @@
+// Preserve the 1.1.0 animation samples exactly.
+#[allow(clippy::approx_constant)]
+const LEGACY_PHASE: f32 = 3.14159;
 use crate::{animation::Scene, asset, pack::Pack};
 type Pixel = [u8; 4]; // Premultiplied BGRA
 pub struct Texture {
@@ -313,7 +316,7 @@ impl Renderer {
                     cy - 16. - r * 30.,
                     k,
                     k,
-                    (r * 3.14159).sin() * v * 0.8 + b,
+                    (r * LEGACY_PHASE).sin() * v * 0.8 + b,
                 );
             }
         }
