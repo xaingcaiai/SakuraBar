@@ -1,0 +1,67 @@
+# Local Rust and installer outputs
+/target/
+/dist/
+/work/
+/outputs/
+/diagnostics/
+*.exe
+*.msi
+*.pdb
+*.cab
+*.dmg
+*.app/
+*.zip
+*.bgr
+*.mp4
+*.mov
+
+# Local state, credentials and signing material
+.env
+.env.*
+!.env.example
+.ssh/
+.aws/
+credentials*
+*.pfx
+*.p12
+*.pem
+*.key
+*.mobileprovision
+*.keychain*
+config.json
+backup.json
+config.invalid.json
+selected.txt
+*.log
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Private test captures, traces and reference frames
+/docs/evidence/
+/docs/v1.1证据/
+/docs/参考.png
+/docs/连续帧.png
+/docs/samples.csv
+
+# Art masters and prompt history, pending redistribution review.
+# Runtime sprites are required for the build and still require review.
+/assets/source/
+
+# No art or build artifacts in source-only review
+/assets/
+/Private-Packs/
+/Local-Candidates/
+*.png
+*.webp
+*.gif
+*.jpg
+*.jpeg
+*.mp3
+*.wav
+*.mkv
+*.avi
+*.bak
+*.dmp
+*.bundle
