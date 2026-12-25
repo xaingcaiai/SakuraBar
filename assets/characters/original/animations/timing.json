@@ -1,0 +1,9 @@
+{
+  "rise": 300,
+  "fall": 367,
+  "light": 215,
+  "dim": 173,
+  "stagger": 45,
+  "easing": "cubicOut",
+  "exit_easing": "smoothstep"
+}

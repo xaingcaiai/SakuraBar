@@ -1,0 +1,60 @@
+{
+  "id": "original",
+  "name": "樱桃猫",
+  "author": "SakuraBar",
+  "version": "1.1.0",
+  "size": [
+    720,
+    384
+  ],
+  "hands": [
+    [
+      93,
+      124
+    ],
+    [
+      158,
+      124
+    ]
+  ],
+  "flowers": [
+    236,
+    102,
+    31.5
+  ],
+  "color": [
+    255,
+    118,
+    157
+  ],
+  "offset": [
+    0,
+    0
+  ],
+  "animation": "animations/timing.json",
+  "counter": {
+    "name": "樱花",
+    "unit": "朵",
+    "count": 6,
+    "icons": "sakura",
+    "motion": "bloom",
+    "glow": 1.0,
+    "size": 32,
+    "dim_size": 27,
+    "accent": [
+      255,
+      126,
+      167
+    ],
+    "spark": [
+      255,
+      224,
+      96
+    ],
+    "layout": [
+      236,
+      102,
+      31.5
+    ]
+  }
+}

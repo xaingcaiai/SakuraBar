@@ -7,3 +7,7 @@
 5. flowers 为 [首花中心 x, 中心 y, 间距]。范围依次为 211–250、60–112、25–32。color 为 RGB 发光颜色。未声明 counter 时使用共享樱花。animations/timing.json 的 rise、fall、light、dim 分别为角色进入、退出、花亮、花灭毫秒数，允许 50–2000。stagger 为多朵依次点亮间隔，允许 0–200。easing 取 cubicOut 或 linear，exit_easing 取 smoothstep 或 linear。动画配置文件使用固定路径。
 6. 在 Windows 设置中点击“导入本地角色包”，选择 manifest 所在目录。切换后用手动模式测试 0、5、6，再从托盘还原自动计数。导入同名包被拒绝。更新已有自定义包时先退出应用并备份，再手动更换 characters 下对应目录。无须修改 Rust 逻辑。
 7. 将角色编入内置发行版还需扩展 core/pack.rs 的内置列表、平台菜单、设置页内置 ID 和资源缓存逻辑。macOS 没有图形化导入器，尚待实现。
+
+## 专属计数图案
+
+在 manifest.json 的 counter 中设置 name、unit、count（固定 6）、icons、motion、glow、size、dim_size、accent、spark、layout。参考 silver_detective 的清单。icons 取 local 时必须附 counter/lit.png 和 counter/dim.png，取 sakura 时使用共享樱花。motion 取 bloom 或 quill。glow 在 0–2，size 和 dim_size 在 12–40。accent 与 spark 为 RGB，影响轮盘主题和闪光。layout 与 flowers 的范围相同。不要覆盖内置 ID。分享时请换成自己的图像并确认授权。

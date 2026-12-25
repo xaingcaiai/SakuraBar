@@ -1,9 +1,10 @@
 # 维护指南
 
-当前是无素材审阅分支，禁止提交私人工作树、角色、原始录屏、生成记录、账户设置、证书、日志和本地路径。发行名单需先确认。禁止从私人历史合并。
+公开版由独立历史构建。仅发布已确认随软件分发的樱桃猫和银羽侦探资源。不要合并私人库、参考视频、原画、生成记录、私人角色草稿、个人配置、构建缓存或签名密钥。用 git ls-files 核对清单。源码 MIT，美术见 ASSETS_LICENSE.md。
 
-core 管理配置迁移、包加载和 Swift 桥接。animation 处理实际应用数、可见计数、六槽和可中断动画。renderer 使用预乘 BGRA。platform/windows 管理任务栏、透明窗口和轮盘。settings/Panel.cs 负责编译后按需加载的 WPF 面板。platform/macos 是 AppKit 宿主，功能不对等。
-
-保持 schema 未知字段、用户位置和旧 manifest 回退。测试 5→6→5、6→7→6、收起恢复、DPI 和轮盘资源释放。静止时避免重绘。严禁执行角色包内程序。
-
-无美术检查运行 cargo fmt --check，再按 .github/workflows/check.yml 在临时工作区创建空 assets 目录，仅运行检查与无素材测试。不要分发空资源构建。完整包就绪后恢复 cargo test --locked --release 及 scripts/windows.ps1 和 bash scripts/macos.sh。同步 VERSION、Cargo.toml、锁文件、Info.plist、面板和更新日志。公开前复核历史、许可证、真实截图、安装卸载、产物摘要。未经确认不打标签或发布。
+- core/config.rs 保留 schema、未知字段和每屏位置。core/pack.rs 验证资源。旧 ID original、silver_detective 必须稳定。动画系统按六槽工作，计数图案、颜色与单位来自 manifest。见 docs/characters.md。
+- animation 维护真实应用数与当前显示数，动画允许中断。renderer 合成预乘 BGRA。避免静止重绘和常驻高频轮询。验证 5→6→5、6→7→6、收起恢复、透明命中和高 DPI。
+- platform/windows 使用 Win32。wheel 与 vector 在需要时使用 GDI+。用 scripts/WheelCheck.cs 在隔离桌面测试轮盘与资源释放。录屏测试会移动鼠标，禁止在私人桌面直接取图发布。settings/Panel.cs 是按需启动的 WPF 面板。只在主动检查时连接 GitHub，不执行远端内容。
+- core/bridge.rs 向 platform/macos 的 AppKit 宿主提供帧和配置。菜单、Dock 跟随与 Windows 有差异。Apple 芯片和 Intel 都需实机验收才能宣称支持。
+- 构建见 README。CI 用最低只读权限运行 fmt、clippy、测试、核心库编译。Windows 包含 WPF 和 MSI。macOS 原生脚本另行验证。发版前同步 VERSION、Cargo.toml、Cargo.lock、Info.plist、设置页、Swift、CHANGELOG，测试旧包与配置迁移。不要在普通测试中调用发布接口。
+- 推送前复核 git 历史、第三方声明与 ZIP 内容，检查二进制用户路径。先等目标提交的双平台检查成功。使用 vX.Y.Z 标签构建候选附件，核对 SHA256SUMS.txt 与下载文件再发布。仅在项目所有者授权后执行远端发布。勿重新指向已发布的标签。

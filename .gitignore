@@ -45,12 +45,8 @@ Thumbs.db
 /docs/连续帧.png
 /docs/samples.csv
 
-# Art masters and prompt history, pending redistribution review.
-# Runtime sprites are required for the build and still require review.
+# Only reviewed artwork and demo files belong in this tree.
 /assets/source/
-
-# No art or build artifacts in source-only review
-/assets/
 /Private-Packs/
 /Local-Candidates/
 *.png
@@ -65,3 +61,40 @@ Thumbs.db
 *.bak
 *.dmp
 *.bundle
+!/assets/characters/original/active.png
+!/assets/characters/original/effects/friend.png
+!/assets/characters/original/inactive.png
+!/assets/characters/original/layers/accessory.png
+!/assets/characters/original/layers/clothes.png
+!/assets/characters/original/layers/face.png
+!/assets/characters/original/layers/features.png
+!/assets/characters/original/layers/glow.png
+!/assets/characters/original/layers/hair.png
+!/assets/characters/original/layers/hands.png
+!/assets/characters/original/layers/outline.png
+!/assets/characters/original/layers/shadow.png
+!/assets/characters/original/masks/face.png
+!/assets/characters/original/preview.png
+!/assets/characters/silver_detective/active.png
+!/assets/characters/silver_detective/counter/dim.png
+!/assets/characters/silver_detective/counter/lit.png
+!/assets/characters/silver_detective/effects/friend.png
+!/assets/characters/silver_detective/inactive.png
+!/assets/characters/silver_detective/layers/accessory.png
+!/assets/characters/silver_detective/layers/clothes.png
+!/assets/characters/silver_detective/layers/face.png
+!/assets/characters/silver_detective/layers/features.png
+!/assets/characters/silver_detective/layers/glow.png
+!/assets/characters/silver_detective/layers/hair.png
+!/assets/characters/silver_detective/layers/hands.png
+!/assets/characters/silver_detective/layers/outline.png
+!/assets/characters/silver_detective/layers/shadow.png
+!/assets/characters/silver_detective/masks/face.png
+!/assets/characters/silver_detective/preview.png
+!/assets/effects/star.png
+!/assets/flowers/dim.png
+!/assets/flowers/lit.png
+!/docs/images/about.png
+!/docs/images/demo.gif
+!/docs/images/wheel-cat.png
+!/docs/images/wheel-silver.png

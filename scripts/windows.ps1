@@ -5,6 +5,7 @@ New-Item -Type Directory -Force -Path $Out | Out-Null
 $Out=(Resolve-Path $Out).Path
 $version=(Get-Content VERSION -Raw).Trim()
 $target=if($env:CARGO_TARGET_DIR){$env:CARGO_TARGET_DIR}else{'target'}
+$env:RUSTFLAGS="--remap-path-prefix=$env:USERPROFILE=/build"
 cargo test --locked --release
 if($LASTEXITCODE){throw "Tests failed"}
 cargo build --locked --release --bin SakuraBar
