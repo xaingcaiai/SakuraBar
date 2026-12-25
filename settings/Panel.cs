@@ -124,8 +124,9 @@ class PanelWindow:Window {
  if(checking)return;
  checking=true;Notice("正在查询 GitHub Releases…");
  try{
+ System.Net.ServicePointManager.SecurityProtocol=System.Net.SecurityProtocolType.Tls12;
  using(var client=new System.Net.Http.HttpClient(new System.Net.Http.HttpClientHandler{AllowAutoRedirect=false,UseCookies=false})){
- client.Timeout=TimeSpan.FromSeconds(10);client.MaxResponseContentBufferSize=1024*1024;
+ client.Timeout=TimeSpan.FromSeconds(15);client.MaxResponseContentBufferSize=1024*1024;
  client.DefaultRequestHeaders.UserAgent.ParseAdd("SakuraBar/"+Current);
  using(var result=await client.GetAsync("https://api.github.com/repos/xaingcaiai/SakuraBar/releases/latest")){
  if((int)result.StatusCode==404){Notice("暂时没有可访问的稳定版，请稍后再试。");return;}
