@@ -14,7 +14,7 @@ Download the portable ZIP from [Releases](https://github.com/xaingcaiai/SakuraBa
 
 Drag horizontally. Right-click to switch skins, adjust opacity or size, preview effects and open settings. The tray menu restores hidden or click-through companions and exits the app. Closing settings leaves the companion running. The UI is in Chinese.
 
-![Radial menu on the 1.1.0 test desktop](docs/images/wheel-silver.png)
+![Radial menu on the 1.1.1 test desktop](docs/images/detective-111.png)
 
 Settings and imported packs live under %LOCALAPPDATA%\SakuraBar even in portable mode. Exit and back up this folder before updating. Uninstall an older MSI first. The app works offline without ads or sign-in. Only manual update checks query GitHub Releases. About links to this repository and copies QQ group **1012024540**.
 
